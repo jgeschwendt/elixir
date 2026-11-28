@@ -1,7 +1,9 @@
 name: ci
 
-# dispatch only while the repo is private (Actions minutes are metered); push and pull_request return when it goes public
 on:
+  pull_request:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 jobs:
@@ -10,6 +12,14 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
+        # full history: stele's freshness class walks verified.sha..HEAD
+        with:
+          fetch-depth: 0
       - uses: jdx/mise-action@c37c93293d6b742fc901e1406b8f764f6fb19dac # v2.4.4
       - run: mix local.hex --force && mix local.rebar --force
-      - run: mise run check
+      - run: mise run check:credo
+      # stele graph gate (check → emit --check). NEVER `stele build` here: build is the
+      # sole writer of .stele/graph.lock, so running it would make check pass trivially.
+      - run: curl -fsSL https://raw.githubusercontent.com/jgeschwendt/stele/main/scripts/install.sh | bash -s v0.3.0
+      - run: ~/.local/bin/stele check
+      - run: ~/.local/bin/stele emit --check

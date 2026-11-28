@@ -6,6 +6,7 @@ defmodule JLG.Credo.MixProject do
       app: :jlg_credo,
       # pinned exact: the inventory test fails when a Credo release ships a check
       # credo.exs does not name
+      # ※ credo-pin
       deps: [{:credo, "== 1.7.19"}],
       elixir: "~> 1.18",
       test_coverage: [summary: [threshold: 100]],

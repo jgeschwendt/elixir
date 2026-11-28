@@ -1,0 +1,118 @@
+{
+  "adrs": {},
+  "landmarks": {
+    "credo-disabled": {
+      "file": "packages/credo/credo.exs",
+      "line": 8,
+      "node": "packages/credo"
+    },
+    "credo-pin": {
+      "file": "packages/credo/mix.exs",
+      "line": 9,
+      "node": "packages/credo"
+    },
+    "credo-register": {
+      "file": "packages/credo/lib/jlg/credo.ex",
+      "line": 12,
+      "node": "packages/credo"
+    },
+    "credo-strict": {
+      "file": "packages/credo/credo.exs",
+      "line": 139,
+      "node": "packages/credo"
+    }
+  },
+  "nodes": {
+    "/": {
+      "budget": null,
+      "claims": [
+        {
+          "anchor": "※ credo-disabled",
+          "enforced_by": null,
+          "id": "credo-disabled",
+          "kind": "invariant",
+          "resolved": "packages/credo/credo.exs:8",
+          "text": "the base turns off only the checks in `disabled`, each with the fact that decides it",
+          "verified": {
+            "digest": "ce2f3f51369185dd4caead49f9e814d45780596b3ab92b48f0c20a9a4bd5949d",
+            "sha": "74fa5618e665cd60cdc18fe70790c7aa364e619c"
+          }
+        },
+        {
+          "anchor": "※ credo-pin",
+          "enforced_by": null,
+          "id": "credo-pin",
+          "kind": "invariant",
+          "resolved": "packages/credo/mix.exs:9",
+          "text": "Credo is pinned exactly, so a release that ships a check credo.exs does not name fails the inventory test instead of drifting in",
+          "verified": {
+            "digest": "d70e9d662cfd6a8ae09bcf0d379012298af68297ab277fbf6516ce31a62ebfcd",
+            "sha": "74fa5618e665cd60cdc18fe70790c7aa364e619c"
+          }
+        },
+        {
+          "anchor": "※ credo-register",
+          "enforced_by": null,
+          "id": "credo-register",
+          "kind": "invariant",
+          "resolved": "packages/credo/lib/jlg/credo.ex:12",
+          "text": "the plugin registers credo.exs as Credo's default config, so every project's .credo.exs merges over it",
+          "verified": {
+            "digest": "b31fd82c9f4b5235bf31e270c406bafd1d3a0131d2d50cd5e6cf0cdd2c7c1438",
+            "sha": "74fa5618e665cd60cdc18fe70790c7aa364e619c"
+          }
+        },
+        {
+          "anchor": "※ credo-strict",
+          "enforced_by": null,
+          "id": "credo-strict",
+          "kind": "invariant",
+          "resolved": "packages/credo/credo.exs:139",
+          "text": "strict rides in the base config, so `mix credo` runs every check strict",
+          "verified": {
+            "digest": "ce2f3f51369185dd4caead49f9e814d45780596b3ab92b48f0c20a9a4bd5949d",
+            "sha": "74fa5618e665cd60cdc18fe70790c7aa364e619c"
+          }
+        }
+      ],
+      "commands": {
+        "check": "mise run check",
+        "credo": "mise x -C packages/credo -- mix credo --strict",
+        "format-check": "mise x -C packages/credo -- mix format --check-formatted",
+        "test": "mise x -C packages/credo -- mix test --cover"
+      },
+      "contains": [
+        "packages/credo"
+      ],
+      "declared": {
+        "allow": [],
+        "decided_by": [],
+        "depends": []
+      },
+      "extracted": {
+        "imports": []
+      },
+      "id": "/",
+      "kind": "system",
+      "purpose": "Mix-package monorepo for jlg's Elixir configs — jlg_credo, the canonical Credo config as a Credo plugin, consumed as a sparse git dependency. The packages ARE the product."
+    },
+    "packages/credo": {
+      "budget": null,
+      "claims": [],
+      "commands": {},
+      "contains": [],
+      "declared": {
+        "allow": [],
+        "decided_by": [],
+        "depends": []
+      },
+      "extracted": {
+        "imports": []
+      },
+      "id": "packages/credo",
+      "kind": "container",
+      "purpose": "credo.exs is the canonical config (every check on, reasoned `disabled`); lib/jlg/credo.ex compiles it in and registers it; test/ inventories and end-to-ends it."
+    }
+  },
+  "version": 2
+}

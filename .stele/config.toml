@@ -1,0 +1,3 @@
+[exhaustiveness]
+# `.github` is CI wiring, no code reachable from the router.
+exclude = [".github"]
