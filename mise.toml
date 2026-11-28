@@ -6,6 +6,10 @@ hk = "2.5.0"
 
 # the gate: the local merge queue and hk.pkl's pre-push both run `mise run check`
 [tasks.check]
+description = "the package suite and the stele graph"
+run = [{ task = "check:credo" }, { task = "check:stele" }]
+
+[tasks."check:credo"]
 description = "format check, compile -W, credo --strict and test --cover in packages/credo"
 dir = "packages/credo"
 run = [
@@ -15,3 +19,7 @@ run = [
   "mix credo --strict",
   "mix test --cover",
 ]
+
+[tasks."check:stele"]
+description = "the stele graph: claims fresh against the code, AGENTS.md regions rendered"
+run = ["stele check", "stele emit --check"]

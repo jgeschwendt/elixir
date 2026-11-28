@@ -9,6 +9,7 @@ defmodule JLG.Credo do
   @external_resource config = Path.expand("../../credo.exs", __DIR__)
   @config File.read!(config)
 
+  # ※ credo-register
   @spec init(Credo.Execution.t()) :: Credo.Execution.t()
   def init(exec), do: Plugin.register_default_config(exec, @config)
 end
