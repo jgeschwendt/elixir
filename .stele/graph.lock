@@ -35,7 +35,7 @@
           "text": "the base turns off only the checks in `disabled`, each with the fact that decides it",
           "verified": {
             "digest": "ce2f3f51369185dd4caead49f9e814d45780596b3ab92b48f0c20a9a4bd5949d",
-            "sha": "74fa5618e665cd60cdc18fe70790c7aa364e619c"
+            "sha": "ece44b76d50548dcb9b1b504f9287eb48520699a"
           }
         },
         {
@@ -47,7 +47,7 @@
           "text": "Credo is pinned exactly, so a release that ships a check credo.exs does not name fails the inventory test instead of drifting in",
           "verified": {
             "digest": "d70e9d662cfd6a8ae09bcf0d379012298af68297ab277fbf6516ce31a62ebfcd",
-            "sha": "74fa5618e665cd60cdc18fe70790c7aa364e619c"
+            "sha": "ece44b76d50548dcb9b1b504f9287eb48520699a"
           }
         },
         {
@@ -59,7 +59,7 @@
           "text": "the plugin registers credo.exs as Credo's default config, so every project's .credo.exs merges over it",
           "verified": {
             "digest": "b31fd82c9f4b5235bf31e270c406bafd1d3a0131d2d50cd5e6cf0cdd2c7c1438",
-            "sha": "74fa5618e665cd60cdc18fe70790c7aa364e619c"
+            "sha": "ece44b76d50548dcb9b1b504f9287eb48520699a"
           }
         },
         {
@@ -71,7 +71,7 @@
           "text": "strict rides in the base config, so `mix credo` runs every check strict",
           "verified": {
             "digest": "ce2f3f51369185dd4caead49f9e814d45780596b3ab92b48f0c20a9a4bd5949d",
-            "sha": "74fa5618e665cd60cdc18fe70790c7aa364e619c"
+            "sha": "ece44b76d50548dcb9b1b504f9287eb48520699a"
           }
         }
       ],
@@ -94,7 +94,8 @@
       },
       "id": "/",
       "kind": "system",
-      "purpose": "Mix-package monorepo for jlg's Elixir configs — jlg_credo, the canonical Credo config as a Credo plugin, consumed as a sparse git dependency. The packages ARE the product."
+      "purpose": "Mix-package monorepo for jlg's Elixir configs — jlg_credo, the canonical Credo config as a Credo plugin, consumed as a sparse git dependency. The packages ARE the product.",
+      "source": "AGENTS.md"
     },
     "packages/credo": {
       "budget": null,
@@ -111,8 +112,9 @@
       },
       "id": "packages/credo",
       "kind": "container",
-      "purpose": "credo.exs is the canonical config (every check on, reasoned `disabled`); lib/jlg/credo.ex compiles it in and registers it; test/ inventories and end-to-ends it."
+      "purpose": "credo.exs is the canonical config (every check on, reasoned `disabled`); lib/jlg/credo.ex compiles it in and registers it; test/ inventories and end-to-ends it.",
+      "source": "packages/credo/AGENTS.md"
     }
   },
-  "version": 2
+  "version": 3
 }
