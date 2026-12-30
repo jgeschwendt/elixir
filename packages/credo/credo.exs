@@ -5,7 +5,6 @@
   configs: [
     %{
       checks: %{
-        # ※ credo-disabled
         disabled: [
           # runs only on Elixir < 1.8 (Credo skips it under the 1.20 pin and prints a
           # notice every run)
@@ -136,7 +135,6 @@
         ]
       },
       name: "default",
-      # ※ credo-strict
       strict: true
     }
   ]
